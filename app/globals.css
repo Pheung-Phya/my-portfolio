@@ -10,6 +10,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Animation tokens */
+  --animate-float-a: floatA 8s ease-in-out infinite;
+  --animate-float-b: floatB 11s ease-in-out infinite 2s;
+  --animate-float-c: floatC 9s ease-in-out infinite 5s;
+  --animate-aurora: aurora 12s ease infinite;
+  --animate-fade-up: fadeUp 0.8s ease forwards;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-pulse-orb: pulseOrb 4s ease-in-out infinite;
+  --animate-scroll-w: scrollW 2s ease-in-out infinite;
+  --animate-particle: particleDrift 6s ease-in-out infinite;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +34,190 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ═══════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════ */
+
+/* Aurora background gradient animation */
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating orbs - each with unique path */
+@keyframes floatA {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(15px, -25px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-10px, -15px) scale(0.95);
+  }
+}
+
+@keyframes floatB {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  40% {
+    transform: translate(-20px, -30px) scale(1.08);
+  }
+
+  70% {
+    transform: translate(12px, -10px) scale(0.92);
+  }
+}
+
+@keyframes floatC {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(18px, -20px) scale(1.06);
+  }
+
+  75% {
+    transform: translate(-15px, -35px) scale(0.97);
+  }
+}
+
+/* Orb glow pulse */
+@keyframes pulseOrb {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* Hero text entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient text shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Scroll wheel */
+@keyframes scrollW {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0px);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0.2;
+  }
+}
+
+/* Particle drift */
+@keyframes particleDrift {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+
+  33% {
+    transform: translateY(-20px) translateX(8px);
+    opacity: 0.9;
+  }
+
+  66% {
+    transform: translateY(-10px) translateX(-6px);
+    opacity: 0.5;
+  }
+}
+
+/* ═══════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════ */
+
+/* Animated shimmer gradient text */
+.gradient-text-animated {
+  background: linear-gradient(90deg,
+      #a78bfa 0%,
+      #60a5fa 25%,
+      #34d399 50%,
+      #f472b6 75%,
+      #a78bfa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Particle dot */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleDrift var(--duration, 6s) ease-in-out infinite var(--delay, 0s);
+}
+
+
+
+@keyframes float-horizontal {
+
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+
+  50% {
+    transform: translateX(25px);
+  }
+}
+
+.animate-float-horizontal {
+  animation: float-horizontal 4s ease-in-out infinite;
 }
