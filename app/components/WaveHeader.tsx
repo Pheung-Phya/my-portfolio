@@ -204,7 +204,7 @@ export default function WaveHeader() {
       </nav>
 
       {/* ── Hero Content ── */}
-      <div className="relative w-[90%] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 text-white px-4  pb-12 min-h-screen">
+      <div className="relative w-[90%] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 text-white px-4 pt-28 pb-12 min-h-screen">
 
         <div className="flex justify-center lg:justify-start order-1 lg:order-1">
 
@@ -231,11 +231,11 @@ export default function WaveHeader() {
               <Image
                 src="/phya-1.jpg"
                 alt="Phya"
-
                 width={500}
                 height={500}
-                className=" object-cover  rounded-full"
-
+                className="object-cover rounded-full"
+                loading="eager"
+                priority
               />
             </div>
 

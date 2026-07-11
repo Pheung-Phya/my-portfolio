@@ -1,4 +1,5 @@
 "use client";
+import { supabase } from "../../lib/supabase";
 import { useState } from "react";
 
 const PARTICLES = [
@@ -107,17 +108,25 @@ const INFO_ITEMS = [
 ];
 
 export default function ContactFooter() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    // Simulate send
-    setTimeout(() => {
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-    }, 1500);
+    setErrorMsg(null);
+    const { error } = await supabase.from("contacts").insert([
+      { name: form.name, email: form.email, subject: form.subject, message: form.message },
+    ]);
+    if (error) {
+      console.error("Supabase insert error:", error);
+      setErrorMsg(error.message || "Something went wrong. Please try again.");
+      setStatus("idle");
+      return;
+    }
+    setStatus("sent");
+    setForm({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
@@ -125,7 +134,8 @@ export default function ContactFooter() {
       id="contact"
       className="relative overflow-hidden"
       style={{
-        background: "linear-gradient(135deg, #0f0c29, #1a1040, #0f2027, #0d1b2a, #0f0c29)", backgroundSize: "400% 400%",
+        background: "linear-gradient(135deg, #0f0c29, #1a1040, #0f2027, #0d1b2a, #0f0c29)",
+        backgroundSize: "400% 400%",
         animation: "aurora 12s ease infinite",
       }}
     >
@@ -160,6 +170,7 @@ export default function ContactFooter() {
           </path>
         </svg>
       </div>
+
       {/* ── Particle Field ── */}
       {PARTICLES.map((p, i) => (
         <span
@@ -261,7 +272,10 @@ export default function ContactFooter() {
                 >
                   <div
                     className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                    style={{ background: `rgba(${item.color === "#34d399" ? "52,211,153" : item.color === "#a78bfa" ? "167,139,250" : "96,165,250"},0.15)`, color: item.color }}
+                    style={{
+                      background: `rgba(${item.color === "#34d399" ? "52,211,153" : item.color === "#a78bfa" ? "167,139,250" : "96,165,250"},0.15)`,
+                      color: item.color,
+                    }}
                   >
                     {item.icon}
                   </div>
@@ -374,6 +388,25 @@ export default function ContactFooter() {
                   />
                 </div>
 
+                {/* Subject */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-white/50 text-xs font-semibold uppercase tracking-wider">Subject</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Subject of your message"
+                    value={form.subject}
+                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl text-white placeholder-white/25 text-sm outline-none transition-all duration-200"
+                    style={{
+                      background: "rgba(255,255,255,0.06)",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                    }}
+                    onFocus={(e) => (e.target.style.borderColor = "rgba(244,114,182,0.6)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+                  />
+                </div>
+
                 {/* Message */}
                 <div className="flex flex-col gap-1.5">
                   <label className="text-white/50 text-xs font-semibold uppercase tracking-wider">Message</label>
@@ -392,6 +425,20 @@ export default function ContactFooter() {
                     onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
                   />
                 </div>
+
+                {/* Error message */}
+                {errorMsg && (
+                  <div
+                    className="px-4 py-3 rounded-xl text-sm font-medium border"
+                    style={{
+                      background: "rgba(239,68,68,0.1)",
+                      border: "1px solid rgba(239,68,68,0.4)",
+                      color: "#fca5a5",
+                    }}
+                  >
+                    ⚠️ {errorMsg}
+                  </div>
+                )}
 
                 {/* Submit */}
                 <button
