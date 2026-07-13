@@ -1,134 +1,15 @@
 "use client";
+import { Skill, Particle, TechBadge, Project } from "../../type/data";
+import { useInView } from "../../hooks/useInView";
 
-import { useEffect, useRef, useState } from "react";
-
-/* ─── Data ─────────────────────────────────────────────────── */
-
-const SKILLS = [
-    { name: "Flutter", level: 90, color: "#60a5fa" },
-    { name: "Spring Boot", level: 85, color: "#fbbf24" },
-    { name: "React.js", level: 80, color: "#a78bfa" },
-    { name: "Next.js", level: 80, color: "#34d399" },
-    { name: "TypeScript", level: 80, color: "#f472b6" },
-    { name: "PostgreSQL", level: 75, color: "#60a5fa" },
-    { name: "Docker", level: 70, color: "#a78bfa" },
-
-];
-
-const PARTICLES = [
-    { w: 6, h: 6, top: "8%", left: "6%", color: "#a78bfa", dur: "12s", delay: "0s" },
-    { w: 3, h: 3, top: "18%", left: "92%", color: "#60a5fa", dur: "9s", delay: "1s" },
-    { w: 4, h: 4, top: "30%", left: "12%", color: "#34d399", dur: "10s", delay: "2s" },
-    { w: 2, h: 2, top: "42%", left: "95%", color: "#f472b6", dur: "8s", delay: "1.5s" },
-    { w: 5, h: 5, top: "55%", left: "8%", color: "#60a5fa", dur: "11s", delay: "3s" },
-    { w: 3, h: 3, top: "68%", left: "88%", color: "#34d399", dur: "7s", delay: "2.5s" },
-    { w: 4, h: 4, top: "82%", left: "15%", color: "#a78bfa", dur: "10s", delay: "4s" },
-    { w: 2, h: 2, top: "92%", left: "90%", color: "#f472b6", dur: "9s", delay: "0.8s" },
-
-    { w: 3, h: 3, top: "12%", left: "32%", color: "#60a5fa", dur: "13s", delay: "1.8s" },
-    { w: 5, h: 5, top: "22%", left: "70%", color: "#34d399", dur: "11s", delay: "3.2s" },
-    { w: 2, h: 2, top: "48%", left: "28%", color: "#f472b6", dur: "8s", delay: "2.2s" },
-    { w: 4, h: 4, top: "62%", left: "72%", color: "#a78bfa", dur: "10s", delay: "1.2s" },
-    { w: 3, h: 3, top: "78%", left: "42%", color: "#60a5fa", dur: "9s", delay: "2.8s" },
-    { w: 5, h: 5, top: "88%", left: "62%", color: "#34d399", dur: "12s", delay: "4.5s" },
-    { w: 6, h: 6, top: "8%", left: "94%", color: "#a78bfa", dur: "12s", delay: "0s" },
-    { w: 3, h: 3, top: "18%", left: "8%", color: "#60a5fa", dur: "9s", delay: "1s" },
-    { w: 4, h: 4, top: "30%", left: "88%", color: "#34d399", dur: "10s", delay: "2s" },
-    { w: 2, h: 2, top: "42%", left: "5%", color: "#f472b6", dur: "8s", delay: "1.5s" },
-    { w: 5, h: 5, top: "55%", left: "92%", color: "#60a5fa", dur: "11s", delay: "3s" },
-    { w: 3, h: 3, top: "68%", left: "12%", color: "#34d399", dur: "7s", delay: "2.5s" },
-    { w: 4, h: 4, top: "82%", left: "85%", color: "#a78bfa", dur: "10s", delay: "4s" },
-    { w: 2, h: 2, top: "92%", left: "10%", color: "#f472b6", dur: "9s", delay: "0.8s" },
-
-    { w: 3, h: 3, top: "12%", left: "68%", color: "#60a5fa", dur: "13s", delay: "1.8s" },
-    { w: 5, h: 5, top: "22%", left: "30%", color: "#34d399", dur: "11s", delay: "3.2s" },
-    { w: 2, h: 2, top: "48%", left: "72%", color: "#f472b6", dur: "8s", delay: "2.2s" },
-    { w: 4, h: 4, top: "62%", left: "28%", color: "#a78bfa", dur: "10s", delay: "1.2s" },
-    { w: 3, h: 3, top: "78%", left: "58%", color: "#60a5fa", dur: "9s", delay: "2.8s" },
-    { w: 5, h: 5, top: "88%", left: "38%", color: "#34d399", dur: "12s", delay: "4.5s" },
-];
-
-const TECH_BADGES = [
-    { label: "Flutter", icon: "🐦" },
-    { label: "React", icon: "⚛️" },
-    { label: "Next.js", icon: "▲" },
-    { label: "TypeScript", icon: "🔷" },
-    { label: "Spring Boot", icon: "🍃" },
-    { label: "PostgreSQL", icon: "🐘" },
-    { label: "Docker", icon: "🐳" },
-    { label: "Figma", icon: "🎨" },
-    { label: "Git", icon: "🔀" },
-];
-
-const PROJECTS = [
-    {
-        title: "E-Commerce Platform",
-        desc: "Full-stack marketplace built with Next.js, Spring Boot, and PostgreSQL. Features real-time inventory,QR payments, and an admin dashboard.",
-        tags: ["Next.js", "Spring Boot", "PostgreSQL"],
-        accent: "#a78bfa",
-        emoji: "🛒",
-        link: "#",
-    },
-    {
-        title: "Flutter Social App",
-        desc: "Cross-platform mobile social network with real-time messaging (Firebase), stories, and feed — published on iOS & Android.",
-        tags: ["Flutter", "Firebase", "Dart", "BLoC"],
-        accent: "#60a5fa",
-        emoji: "📱",
-        link: "#",
-    },
-    {
-        title: "DevOps Dashboard",
-        desc: "Kubernetes cluster monitoring dashboard with live metrics, log streaming, and one-click deploy pipelines.",
-        tags: ["React", "Docker", "K8s"],
-        accent: "#34d399",
-        emoji: "🖥️",
-        link: "#",
-    },
-    {
-        title: "AI Code Review Bot",
-        desc: "GitHub bot powered by OpenAI that auto-reviews pull requests, suggests improvements, and detects common security issues.",
-        tags: ["TypeScript", "OpenAI", "GitHub API"],
-        accent: "#f472b6",
-        emoji: "🤖",
-        link: "#",
-    },
-    {
-        title: "Portfolio CMS",
-        desc: "Headless CMS built for developers — Markdown/MDX support, live preview, and Vercel edge deployment.",
-        tags: ["Next.js", "MDX", "TypeScript"],
-        accent: "#fbbf24",
-        emoji: "📝",
-        link: "#",
-    },
-    {
-        title: "Real-time Chat API",
-        desc: "WebSocket-powered chat API with end-to-end encryption, presence tracking, and room management.",
-        tags: ["Node.js", "WebSocket", "Redis"],
-        accent: "#c084fc",
-        emoji: "💬",
-        link: "#",
-    },
-];
+export interface HeroSectionProps {
+    skills: Skill[];
+    particles: Particle[];
+    techBadges: TechBadge[];
+    projects: Project[];
+}
 
 /* ─── Intersection helper ───────────────────────────────────── */
-function useInView(threshold = 0.15) {
-    const ref = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        const obs = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) setVisible(true);
-            },
-            { threshold }
-        );
-        obs.observe(el);
-        return () => obs.disconnect();
-    }, [threshold]);
-    return { ref, visible };
-}
 
 /* ─── Animated skill bar ────────────────────────────────────── */
 function SkillBar({
@@ -136,7 +17,7 @@ function SkillBar({
     index,
     visible,
 }: {
-    skill: (typeof SKILLS)[0];
+    skill: Skill;
     index: number;
     visible: boolean;
 }) {
@@ -203,7 +84,12 @@ function SectionHeading({
 }
 
 /* ─── Main component ─────────────────────────────────────────── */
-export default function HeroSection() {
+export default function HeroSection({
+    skills: SKILLS,
+    particles: PARTICLES,
+    techBadges: TECH_BADGES,
+    projects: PROJECTS
+}: HeroSectionProps) {
     const { ref: aboutRef, visible: aboutVisible } = useInView();
     const { ref: projectsRef, visible: projectsVisible } = useInView();
     const { ref: skillsRef, visible: skillsVisible } = useInView();

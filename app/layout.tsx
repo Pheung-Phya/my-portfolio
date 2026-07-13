@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import TelegramFloatingButton from "./components/TelegramFloatingButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,13 +15,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   /* ── Basic ── */
-  title: "Phya Pheung — Full-Stack Developer",
+  title: "Phya | Pheung Phya — Full-Stack Developer",
   description:
-    "Full-Stack Developer specializing in Flutter, React.js, Next.js, and Spring Boot. Based in Phnom Penh, Cambodia. Open to freelance and full-time opportunities.",
+    "Phya (Pheung Phya) is a Full-Stack Developer specializing in Flutter, React.js, Next.js, and Spring Boot. Check out the official portfolio of Phya, based in Phnom Penh, Cambodia.",
 
   /* ── Keywords ── */
   keywords: [
+    "phya",
+    "Phya",
     "Phya Pheung",
+    "Pheung Phya",
+    "phya developer",
+    "phya dev",
     "Full-Stack Developer",
     "Flutter Developer",
     "React Developer",
@@ -56,28 +62,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://phya.vercel.app",
-    title: "Phya Pheung — Full-Stack Developer",
+    title: "Phya | Pheung Phya — Full-Stack Developer",
     description:
-      "Full-Stack Developer specializing in Flutter, React.js, Next.js, and Spring Boot. Based in Phnom Penh, Cambodia.",
-    siteName: "Phya Pheung Portfolio",
+      "Phya (Pheung Phya) is a Full-Stack Developer specializing in Flutter, React.js, Next.js, and Spring Boot. Check out the official portfolio of Phya.",
+    siteName: "Phya | Portfolio",
     images: [
       {
         url: "/phya-1.jpg",
         width: 1200,
         height: 630,
-        alt: "Phya Pheung — Full-Stack Developer",
+        alt: "Phya | Pheung Phya — Full-Stack Developer",
       },
     ],
   },
 
-  /* ── Twitter / X Card ── */
-  twitter: {
-    card: "summary_large_image",
-    title: "Phya Pheung — Full-Stack Developer",
-    description:
-      "Full-Stack Developer specializing in Flutter, React.js, Next.js, and Spring Boot.",
-    images: ["/phya-1.jpg"],
-  },
+
 
   /* ── Verification (Google Search Console) ── */
   verification: {
@@ -109,7 +108,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <TelegramFloatingButton />
+      </body>
     </html>
   );
 }

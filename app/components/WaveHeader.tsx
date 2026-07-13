@@ -2,23 +2,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-// Particles config
-const PARTICLES = [
-  { w: 4, h: 4, top: "15%", left: "10%", color: "#a78bfa", dur: "7s", delay: "0s" },
-  { w: 3, h: 3, top: "25%", left: "80%", color: "#60a5fa", dur: "9s", delay: "1s" },
-  { w: 5, h: 5, top: "55%", left: "20%", color: "#34d399", dur: "6s", delay: "2s" },
-  { w: 2, h: 2, top: "70%", left: "70%", color: "#f472b6", dur: "8s", delay: "0.5s" },
-  { w: 4, h: 4, top: "40%", left: "50%", color: "#a78bfa", dur: "10s", delay: "3s" },
-  { w: 3, h: 3, top: "80%", left: "30%", color: "#60a5fa", dur: "7s", delay: "1.5s" },
-  { w: 5, h: 5, top: "10%", left: "60%", color: "#34d399", dur: "11s", delay: "4s" },
-  { w: 2, h: 2, top: "60%", left: "90%", color: "#f472b6", dur: "6s", delay: "2.5s" },
-  { w: 3, h: 3, top: "35%", left: "5%", color: "#a78bfa", dur: "9s", delay: "0s" },
-  { w: 4, h: 4, top: "90%", left: "55%", color: "#60a5fa", dur: "8s", delay: "3.5s" },
-  { w: 2, h: 2, top: "5%", left: "40%", color: "#34d399", dur: "7s", delay: "1s" },
-  { w: 3, h: 3, top: "75%", left: "15%", color: "#f472b6", dur: "10s", delay: "2s" },
-];
+import { Particle } from "../../type/data";
 
-export default function WaveHeader() {
+export interface WaveHeaderProps {
+  particles: Particle[];
+  navLinks: string[];
+}
+
+export default function WaveHeader({ particles: PARTICLES, navLinks: NAV_LINKS }: WaveHeaderProps) {
   const [scrollY, setScrollY] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,7 +34,7 @@ export default function WaveHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = ["About", "Projects", "Skills", "Contact"];
+  const navLinks = NAV_LINKS;
 
   return (
     <header
